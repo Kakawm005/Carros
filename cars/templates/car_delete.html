@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content  %}
+<h1>Deletar Carro</h1>
+<h3>Tem certeza que deseja deletar o carro: {{ object.brand }} {{ object.model }}?</h3>
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <button type="submit">Deletar Carro</button>
+        <a href="/cars/">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

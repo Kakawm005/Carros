@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Alterar dados do Carro</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div>Marca: {{ form.as_table }}</div>
+    <input type="submit" value="Salvar Alterações">
+    <a href="{% url 'car_detail' object.pk %}">Voltar</a>
+</form>
+{% endblock %}
