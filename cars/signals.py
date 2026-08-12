@@ -2,6 +2,10 @@ from django.db.models.signals import pre_save ,post_save, post_delete
 from django.db.models import Sum
 from django.dispatch import receiver
 from cars.models import Car, CarInventory
+from openai_api.client import get_car_ai_bio
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def inventory_save():
     cars_count = Car.objects.all().count()
@@ -26,4 +30,4 @@ def car_pre_delete(sender, instance, **kwargs):
 @receiver(pre_save, sender=Car)
 def bio_generate(sender, instance, **kwargs):
     if not instance.bio:
-        instance.bio = "Bio gerada automaticamente"
+        instance.bio = get_car_ai_bio(instance.model, instance.brand, instance.factory_year)
